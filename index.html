@@ -45,65 +45,88 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @keyframes set{to{transform:translateY(45px)}}
 @keyframes tw{to{opacity:.15}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+svg.scene{display:block;height:auto;flex:none}
+.scene text{font-family:Nunito,system-ui,sans-serif;font-weight:700}
+svg *{transform-box:view-box}
+.breathe{animation:breathe 2.4s ease-in-out infinite}
+.blink{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+.legA,.legB{animation:step .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:top center}
+.legB{animation-direction:alternate-reverse}
+.wave{animation:wave .6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom left}
+.sway{animation:wave 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+.rise{animation:rise 3s ease-out infinite;opacity:0}
+.drift{animation:drift 18s linear infinite}
+.fly{animation:drift 11s linear infinite}
+.tide{animation:tide 2.5s ease-in-out infinite alternate}
+.flick{animation:flick 1.3s steps(3) infinite}
+.glow{animation:tw 1.6s ease-in-out infinite alternate}
+.steam{animation:rise 2.2s linear infinite;opacity:0}
+.lick{animation:lick 1.6s ease-in-out infinite}
+.toss{animation:toss 1.4s ease-in infinite}
+.stroll{animation:stroll 5s ease-out both}
+.bunch{transition:transform 1.2s ease-in-out}
+.given{transform:translateX(62px)}
+.walkhome{animation:walkhome 3s linear both}
+.walkback{animation:walkback 2.5s 3.2s linear both,gone .1s 5.7s forwards}
+.incar{opacity:0;animation:show .1s 5.7s forwards}
+.drive{animation:drive 4s 6.4s ease-in forwards}
+.shoot{animation:shoot 4s linear infinite;opacity:0}
+@keyframes breathe{50%{transform:translateY(-2px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes step{from{transform:rotate(14deg)}to{transform:rotate(-14deg)}}
+@keyframes wave{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+@keyframes rise{0%{opacity:0;transform:translateY(8px)}30%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+@keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(380px)}}
+@keyframes tide{to{transform:translateX(-18px)}}
+@keyframes flick{50%{opacity:.75}}
+@keyframes lick{50%{transform:translate(-4px,-5px)}}
+@keyframes toss{0%,100%{transform:translate(0,0)}50%{transform:translate(9px,-22px)}}
+@keyframes stroll{from{transform:translateX(-120px)}}
+@keyframes walkhome{from{transform:translateX(120px)}}
+@keyframes walkback{to{transform:translateX(105px)}}
+@keyframes gone{to{opacity:0}}
+@keyframes show{to{opacity:1}}
+@keyframes drive{to{transform:translateX(240px)}}
+@keyframes shoot{0%{opacity:1;transform:translate(0,0)}25%{opacity:0;transform:translate(-110px,55px)}100%{opacity:0}}
 </style>
 
 <section id="ask">
-  <svg width="150" viewBox="0 0 120 80" role="img" aria-label="A sealed love letter" class="art">
-    <rect x="3" y="3" width="114" height="74" rx="6" fill="#fff6f3" stroke="#c2185b" stroke-width="3"/>
-    <path d="M4 75l42-34M116 75l-42-34M4 6l56 44 56-44" fill="none" stroke="#c2185b" stroke-width="3"/>
-    <path d="M60 60c-22-13-13-28 0-17 13-11 22 4 0 17z" fill="#c2185b"/>
-  </svg>
   <h1>Anantika, I would like to propose you</h1>
+  <svg class="scene" id="s-ask" viewBox="0 0 320 220" role="img" aria-label="Bharat on one knee offering Anantika a sealed letter"></svg>
   <p id="q" aria-live="polite">Do you accept my proposal?</p>
   <div class="row"><button id="yes">Yes</button><button id="no" class="alt">No</button></div>
 </section>
 
 <section id="date" hidden>
   <h2>Let me take you out on a date</h2>
+  <svg class="scene" id="s-date" viewBox="0 0 320 220" role="img" aria-label="Bharat and Anantika walking together in a park"></svg>
   <div class="card cal">December 2026<b>13</b>Sunday, today</div>
   <p>Today is the day.</p>
   <button data-go="rose">It's a date ❤️</button>
 </section>
 
 <section id="rose" hidden>
-  <svg id="bouquet" class="art" width="220" viewBox="0 0 200 220" role="img" aria-label="A big bouquet of flowers">
-    <g stroke="#3f7d20" stroke-width="4"><path d="M100 170L45 70M100 170L75 45M100 170L105 35M100 170L140 50M100 170L162 85M100 170L70 90M100 170L130 95"/></g>
-  </svg>
+  <svg class="scene" id="s-rose" viewBox="0 0 320 220" role="img" aria-label="Bharat offering Anantika a big bouquet"></svg>
   <h2 id="rosetext" aria-live="polite">These flowers are for you</h2>
   <button id="accept">Accept the flowers 💐</button>
   <button id="next-food" data-go="food" hidden>Next ❤️</button>
 </section>
 
 <section id="food" hidden>
-    <h2>A Bengali lunch for two</h2>
+  <h2>A Bengali lunch for two</h2>
   <p><b>Table for two at Oh! Calcutta</b></p>
-  <svg class="scene" id="table" viewBox="0 0 320 200" role="img" aria-label="Lunch table laid with Bengali dishes">
-    <rect width="320" height="200" fill="#f3d9c0"/><path d="M0 70v60M320 70v60" stroke="#7d2e3a" stroke-width="30"/>
-    <rect x="24" y="22" width="272" height="148" rx="14" fill="#8a5630"/><rect x="32" y="28" width="256" height="136" rx="10" fill="#fff6f3"/>
-    <path d="M44 170v30M276 170v30" stroke="#5a3a22" stroke-width="10"/>
-  </svg>
+  <svg class="scene" id="s-food" viewBox="0 0 320 220" role="img" aria-label="Bharat and Anantika at a lunch table laid with Bengali dishes"></svg>
   <p>Pick whatever you like. It's all on me.</p>
-  <div class="chips pick dishes">
-    <button>Luchi and aloor dom</button><button>Kosha mangsho</button><button>Shorshe ilish</button>
-    <button>Chingri malai curry</button><button>Basanti pulao</button><button>Aloo posto</button>
-    <button>Mishti doi</button><button>Rosogolla</button>
+  <div class="chips dishes">
+    <button>Luchi and aloor dom</button><button>Kosha mangsho</button><button>Shorshe ilish</button><button>Chingri malai curry</button><button>Basanti pulao</button><button>Aloo posto</button><button>Mishti doi</button><button>Rosogolla</button>
   </div>
-  <div id="feed" hidden>
-    <svg class="scene" viewBox="0 0 320 200" role="img" aria-label="He feeds her the dish she picked">
-      <rect width="320" height="200" fill="#f3d9c0"/>
-      <path d="M45 170q0-70 35-70t35 70z" fill="#2f5d8a"/><circle cx="80" cy="75" r="26" fill="#e8b892"/><path d="M54 72q0-30 26-30t28 24q-28 2-38-12-4 14-16 18z" fill="#2a0f1c"/><circle cx="90" cy="74" r="3"/><path d="M80 87q9 7 17-1" stroke="#7d2e3a" stroke-width="3" fill="none"/>
-      <path d="M205 170q0-70 35-70t35 70z" fill="#e0457b"/><path d="M212 80q-4-42 28-42t30 42q4 30-6 36l-46-2q-10-12-6-34z" fill="#2a0f1c"/><circle cx="238" cy="78" r="24" fill="#f1c7a3"/><circle cx="228" cy="74" r="3"/><ellipse class="mouth" cx="226" cy="90" rx="5" ry="6" fill="#7d2e3a"/>
-      <rect y="160" width="320" height="40" fill="#8a5630"/>
-      <g id="plate" transform="translate(132 132) scale(.55)"></g>
-      <g class="spoon"><path d="M68 135L150 100" stroke="#e8b892" stroke-width="11" stroke-linecap="round"/><path d="M148 101l30-8" stroke="#999" stroke-width="5" stroke-linecap="round"/><g id="bite" transform="translate(170 79) scale(.28)"></g></g>
-    </svg>
-    <p id="fed" aria-live="polite"></p>
-  </div>
+  <div id="feed" hidden><svg class="scene" id="s-feed" viewBox="0 0 320 220" role="img" aria-label="Bharat feeding Anantika the dish she picked"></svg><p id="fed" aria-live="polite"></p></div>
   <button data-go="movie">Next ❤️</button>
 </section>
 
 <section id="movie" hidden>
   <h2>Movie night</h2>
+  <svg class="scene" id="s-movie" viewBox="0 0 320 220" role="img" aria-label="Bharat and Anantika sharing popcorn in a cinema"></svg>
   <div class="screen">
     <p><b>Now showing. Tap the one you want.</b></p>
     <div class="chips pick" id="films"></div>
@@ -113,34 +136,20 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
 <section id="sunset" hidden>
   <h2>Watching the sunset with you</h2>
-  <svg class="scene" viewBox="0 0 320 220" role="img" aria-label="Two people sitting on a sand dune watching the sun go down">
-    <rect width="320" height="220" fill="#7a3b78"/><rect y="50" width="320" height="50" fill="#e35d6a"/><rect y="100" width="320" height="50" fill="#ffb35c"/>
-    <circle class="sun" cx="200" cy="105" r="34" fill="#ffe08a"/>
-    <path d="M60 50q6-7 12 0 6-7 12 0M100 34q5-6 10 0 5-6 10 0" stroke="#3b1224" stroke-width="2" fill="none"/>
-    <path d="M0 150q80-35 170 0t150-10v80H0z" fill="#c98a4b"/><path d="M0 180q90-40 200 5t120 0v35H0z" fill="#8a5630"/>
-    <g fill="#2a0f1c"><circle cx="96" cy="139" r="9"/><path d="M84 178q0-30 12-30t13 30z"/><circle cx="118" cy="143" r="8.5"/><path d="M106 180q1-30 12-29t14 29z"/></g>
-  </svg>
+  <svg class="scene" id="s-sunset" viewBox="0 0 320 220" role="img" aria-label="Bharat and Anantika sitting on a dune at sunset"></svg>
   <button data-go="icecream">Next ❤️</button>
 </section>
 
 <section id="icecream" hidden>
   <h2>Two ice creams</h2>
-  <svg class="scene" viewBox="0 0 320 220" role="img" aria-label="An ice cream parlour on a beach footpath">
-    <rect width="320" height="220" fill="#bfe4ff"/><circle cx="40" cy="36" r="18" fill="#ffe08a"/>
-    <rect y="95" width="320" height="45" fill="#2b8bb5"/><path d="M0 112q20-8 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0" stroke="#fff" stroke-width="2" fill="none"/>
-    <rect y="135" width="320" height="40" fill="#f0d29a"/><rect y="170" width="320" height="50" fill="#c9bfb5"/><path d="M0 195h320M40 170l-20 50M120 170l-8 50M200 170l8 50M280 170l20 50" stroke="#a89d92" stroke-width="2"/>
-    <path d="M38 180q-6-50 8-95" stroke="#8a5630" stroke-width="8" fill="none"/><path d="M46 85q-35-8-40 14 20-12 40-14q-18-32-38-22 24 2 38 22q10-34 36-24-24 4-36 24q30-12 40 10-20-12-40-10z" fill="#2f6b45" stroke="#2f6b45" stroke-width="3"/>
-    <rect x="200" y="100" width="105" height="80" fill="#fff6f3"/><rect x="210" y="130" width="85" height="28" fill="#7d2e3a"/><path d="M192 100l12-26h97l12 26z" fill="#e0457b"/><path d="M192 100q10 14 20 0t20 0 20 0 20 0 20 0 21 0" fill="#e0457b"/>
-    <text x="252" y="93" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">ICE CREAM</text>
-    <g><circle cx="105" cy="125" r="11" fill="#e8b892"/><path d="M92 180q0-44 13-44t13 44z" fill="#2f5d8a"/><circle cx="145" cy="128" r="10" fill="#f1c7a3"/><path d="M135 128q0-15 10-15t11 24l-6-12z" fill="#2a0f1c"/><path d="M132 180l13-42 13 42z" fill="#e0457b"/>
-    <g fill="#d99a4e"><path d="M118 146l6 16 6-16zM125 148l6 16 6-16z"/></g><g fill="#f6dfa0"><circle cx="124" cy="143" r="7"/><circle cx="131" cy="145" r="7"/></g></g>
-  </svg>
+  <svg class="scene" id="s-icecream" viewBox="0 0 320 220" role="img" aria-label="Bharat and Anantika eating ice cream on a beach footpath"></svg>
   <p>Nolen gur ice cream, the Bengali way. You get the first bite.</p>
   <button data-go="hints">Next ❤️</button>
 </section>
 
 <section id="hints" hidden>
   <h2>Some hints</h2>
+  <svg class="scene" id="s-hints" viewBox="0 0 320 220" role="img" aria-label="Bharat and Anantika on a bench under a lamp"></svg>
   <p class="card">Hint 1: I was nervous before you said yes.</p>
   <p class="card" hidden>Hint 2: The food and the movies were never the best part. You were.</p>
   <p class="card" hidden>Hint 3: I am already thinking about our second date.</p>
@@ -150,16 +159,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
 <section id="stars" hidden>
   <h2>Home safe, under the stars</h2>
-  <svg class="scene" viewBox="0 0 320 220" role="img" aria-label="She waves from her door as he drives away">
-    <rect width="320" height="220" fill="#1b1d4a"/><circle cx="270" cy="38" r="18" fill="#f5f1d0"/><circle cx="262" cy="33" r="16" fill="#1b1d4a"/>
-    <rect y="165" width="320" height="55" fill="#1f3a2b"/><rect y="188" width="320" height="32" fill="#2b2b33"/><path d="M0 204h320" stroke="#e8d46a" stroke-width="2" stroke-dasharray="14 10"/>
-    <rect x="30" y="85" width="110" height="88" fill="#c9785a"/><path d="M20 88l65-48 65 48z" fill="#7d2e3a"/><rect x="112" y="48" width="14" height="26" fill="#7d2e3a"/>
-    <g fill="#ffd970" stroke="#6b3b2a" stroke-width="3"><rect x="40" y="100" width="24" height="24"/><rect x="108" y="100" width="22" height="24"/><rect x="72" y="125" width="28" height="48"/></g>
-    <path d="M52 100v24M40 112h24M119 100v24M108 112h22" stroke="#6b3b2a" stroke-width="2"/>
-    <path d="M167 165v-28" stroke="#5a3a22" stroke-width="7"/><circle cx="167" cy="120" r="23" fill="#2f6b45"/>
-    <g><circle cx="86" cy="142" r="7" fill="#f1c7a3"/><path d="M79 141q0-10 7-10t8 14" fill="#2a0f1c"/><path d="M77 172l9-24 10 24z" fill="#e0457b"/><path class="wave" d="M90 153l13-11" stroke="#f1c7a3" stroke-width="4" stroke-linecap="round"/></g>
-    <g class="car"><path d="M118 180q4-20 22-22h34q16 2 24 20l16 4q6 2 6 14h-110q-2-14 8-16z" fill="#d33"/><path d="M140 163h16v14h-24zM161 163h13q9 2 15 14h-28z" fill="#bfe4ff"/><circle cx="170" cy="170" r="5" fill="#f1c7a3"/><path class="wave" d="M165 176l-9-10" stroke="#f1c7a3" stroke-width="3" stroke-linecap="round"/><g fill="#111" stroke="#ccc" stroke-width="4"><circle cx="136" cy="198" r="10"/><circle cx="196" cy="198" r="10"/></g><circle cx="216" cy="188" r="4" fill="#ffe680"/></g>
-  </svg>
+  <svg class="scene" id="s-stars" viewBox="0 0 320 220" role="img" aria-label="Bharat walks Anantika to her door, then drives away as she waves"></svg>
   <p>Goodnight, Anantika. Thank you for the best day. I am a lucky man.</p>
   <button class="alt" id="again">Watch it again</button>
 </section>
@@ -187,7 +187,6 @@ $('accept').onclick=()=>{
   $('accept').hidden=true;
   $('next-food').hidden=false;
 };
-
 ["Hum Tum","Hasee Toh Phasee","Ajab Prem Ki Ghazab Kahani","Qarib Qarib Singlle","Jaane Tu Ya Jaane Na","Dil Toh Bachcha Hai Ji","Befikre","Gehraiyaan","Bajirao Mastani","Fanaa","Jab We Met","1942: A Love Story","Hunterrr","De De Pyaar De","Salaam Namaste","Cocktail","Tees Maar Khan","Johnny English 1, 2 & 3","I Want to Eat Your Pancreas","Main Hoon Na","How to Lose a Guy in 10 Days"]
 .forEach(t=>{const b=document.createElement('button');b.textContent=t;$('films').append(b);});
 document.querySelectorAll('.pick button').forEach(b=>{
@@ -210,11 +209,6 @@ const art=[
   '<path d="M16 34h68l-10 52q-24 10-48 0z" fill="#b5552b"/><ellipse cx="50" cy="34" rx="34" ry="12" fill="#8f3f1f"/><ellipse cx="50" cy="34" rx="28" ry="8" fill="#e3b77e"/>',
   bowl('#f6dfa0',at([[37,39],[64,42],[48,64]],(x,y)=>c(x,y,15,'#fffaf0')+c(x-5,y-5,4,'#fff')))
 ];
-document.querySelectorAll('.dishes button').forEach((b,i)=>b.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 100 100" aria-hidden="true">${art[i]}</svg>`));
-
-// the lunch table, laid with every dish
-$('table').insertAdjacentHTML('beforeend',art.map((a,i)=>`<svg x="${38+(i%4)*64}" y="${i<4?34:100}" width="56" height="56" viewBox="0 0 100 100">${a}</svg>`).join(''));
-
 // heart balloons behind the proposal
 for(let i=0;i<10;i++){
   $('ask').insertAdjacentHTML('beforeend',`<svg class="balloon" viewBox="0 0 40 80" aria-hidden="true" style="left:${i*10+1}%;animation-delay:-${(i*3.7)%9}s"><path d="M20 38C-12 18 4-8 20 9 36-8 52 18 20 38z" fill="${['#e0457b','#c2185b','#ff8fab'][i%3]}"/><path d="M20 38q-8 12 0 22t0 20" stroke="#7d2e3a" fill="none"/></svg>`);
@@ -223,17 +217,112 @@ for(let i=0;i<10;i++){
 const bloom=(x,y,f)=>[0,72,144,216,288].map(a=>c(x+11*Math.cos(a*Math.PI/180),y+11*Math.sin(a*Math.PI/180),10,f)).join('')+c(x,y,7,'#ffd970');
 const flowers=[[45,70,'#c2185b'],[75,45,'#ff8fab'],[105,35,'#e0457b'],[140,50,'#b388eb'],[162,85,'#ff7043'],[70,90,'#ffb35c'],[130,95,'#c2185b'],[102,75,'#fff']].map(f=>bloom(...f)).join('');
 const wrap='<path d="M55 115l90 0-35 95h-20z" fill="#f3d9c0"/><path d="M82 165q18 12 36 0l8 22-20-12-6 2-22 12z" fill="#c2185b"/>';
-$('bouquet').insertAdjacentHTML('beforeend',wrap+flowers);
-$('table').insertAdjacentHTML('beforeend',`<svg x="142" y="68" width="36" height="40" viewBox="0 0 200 220">${wrap+flowers}</svg>`);
-// one dish at a time, then he feeds it to her
+
+// ---- the two of us: origin is at the feet, facing the viewer's right unless flipped
+const LOOK={b:{skin:'#e8b892',top:'#2f5d8a',leg:'#26303f',name:'Bharat'},a:{skin:'#f1c7a3',top:'#e0457b',leg:'#f1c7a3',name:'Anantika'}};
+const g=(t,inner,cls='')=>`<g transform="${t}"><g class="${cls}">${inner}</g></g>`;
+const line=(x1,y1,x2,y2,col,w)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+function person(k,x,y,o={}){
+  const L=LOOK[k],girl=k==='a',[hx,hy]=o.hand||[13,-32];
+  const legs=o.kneel?line(-4,-32,-10,-3,L.leg,8)+line(-10,-3,-28,-3,L.leg,8)+line(4,-34,20,-28,L.leg,8)+line(20,-28,20,-3,L.leg,8)
+    :o.sit?line(-3,-32,18,-28,L.leg,8)+line(18,-28,20,-4,L.leg,8)+line(3,-32,24,-30,L.leg,8)+line(24,-30,27,-4,L.leg,8)
+    :`<g class="${o.walk?'legA':''}">${line(-5,-32,-6,-3,L.leg,7)}</g><g class="${o.walk?'legB':''}">${line(5,-32,6,-3,L.leg,7)}</g>`;
+  const shoes=o.kneel||o.sit?'':`<g fill="#3b1224"><ellipse cx="-6" cy="-1" rx="7" ry="3"/><ellipse cx="7" cy="-1" rx="7" ry="3"/></g>`;
+  const body=girl?`<path d="M-9-66q9-6 18 0l10 40q-19 9-38 0z" fill="${L.top}"/><path d="M-13-40q13 5 26 0" stroke="#ffd970" stroke-width="3" fill="none"/>`
+    :`<rect x="-13" y="-68" width="26" height="40" rx="9" fill="${L.top}"/><path d="M-6-67l6 9 6-9M0-58v26" stroke="#fff" stroke-width="1.5" fill="none"/>`;
+  const hairBack=girl?'<path d="M-18-84q-2-24 18-24t19 24q3 22-4 32h-30q-7-10-3-32z" fill="#2a0f1c"/>':'';
+  const hair=girl?`<path d="M-15-84q0-19 15-19t15 19q-13 0-20-10-2 8-10 10z" fill="#2a0f1c"/><circle cx="-12" cy="-97" r="5" fill="#ff8fab"/><circle cx="-12" cy="-97" r="2" fill="#ffd970"/><circle cx="-14" cy="-78" r="2" fill="#ffd970"/><circle cx="14" cy="-78" r="2" fill="#ffd970"/>`
+    :'<path d="M-15-86q-3-20 16-19t15 17q-12 2-20-7-3 7-11 9z" fill="#2a0f1c"/>';
+  const face=`<rect x="-4" y="-73" width="8" height="8" fill="${L.skin}"/><circle cy="-84" r="15" fill="${L.skin}"/>${hair}<g fill="#2a0f1c" class="blink"><circle cx="-4" cy="-84" r="2"/><circle cx="7" cy="-84" r="2"/></g><g fill="#ff8fab" opacity=".6"><circle cx="-8" cy="-78" r="3"/><circle cx="11" cy="-78" r="3"/></g><path d="M-3-77q5 6 10 0" stroke="#9d2b4d" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  const rest=line(-9,-60,-16,-36,L.skin,6);
+  const arm=`<g class="${o.cls||''}">${line(9,-60,hx,hy,L.skin,6)}${o.hold?`<g transform="translate(${hx} ${hy})">${o.hold}</g>`:''}</g>`;
+  const fig=hairBack+legs+shoes+rest+body+face+arm;
+  return g(`translate(${x} ${y}) scale(${o.s||1})`,g(o.flip?'scale(-1 1)':'',fig,'breathe')+(o.tag===false?'':`<text y="13" text-anchor="middle" font-size="10" fill="${o.ink||'#3b1224'}">${L.name}</text>`),o.move||'');
+}
+const rect=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const heart=(x,y,s=1,f='#e0457b')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14-2-8-14 0-5 8-14 14-2 0 8z" fill="${f}"/>`;
+const hearts=(x,y,n=4)=>times(n,i=>`<g class="rise" style="animation-delay:${i*.7}s">${heart(x+(i%2?14:-12)+i*3,y-i*4,.9)}</g>`);
+const cloud=(y,d)=>`<g class="drift" style="animation-delay:-${d}s"><g fill="#fff" opacity=".85"><circle cy="${y}" r="11"/><circle cx="14" cy="${y-6}" r="14"/><circle cx="29" cy="${y}" r="10"/></g></g>`;
+const tree=(x,y)=>rect(x-3,y-30,7,30,'#8a5630')+`<g class="sway"><circle cx="${x}" cy="${y-45}" r="21" fill="#3f8f4e"/><circle cx="${x-13}" cy="${y-34}" r="13" fill="#2f6b45"/><circle cx="${x+13}" cy="${y-36}" r="14" fill="#4ea35c"/></g>`;
+const steam=(x,y)=>times(3,i=>`<path class="steam" style="animation-delay:${i*.7}s" d="M${x+i*6} ${y}q-5-6 0-12t0-12" stroke="#fff" stroke-width="2" fill="none"/>`);
+const waves=(y,col)=>`<g class="tide">${times(3,i=>`<path d="M-10 ${y+i*11}${'q10-7 20 0t20 0'.repeat(9)}" stroke="${col}" stroke-width="2" fill="none" opacity="${.9-i*.25}"/>`)}</g>`;
+const birds=y=>`<g class="fly">${times(3,i=>`<path d="M${i*22} ${y+(i%2)*9}q5-6 10 0 5-6 10 0" stroke="#3b1224" stroke-width="2" fill="none"/>`)}</g>`;
+const mini=(i,x,y,w)=>`<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 100 100">${art[i]}</svg>`;
+const envelope=rect(-2,-12,28,19,'#fff6f3',2)+'<path d="M-2-12l14 10 14-10" stroke="#c2185b" stroke-width="2" fill="none"/>'+heart(12,-1,.4);
+const posy=`<svg x="-22" y="-44" width="44" height="50" viewBox="0 0 200 220">${wrap+flowers}</svg>`;
+const cone='<path d="M-6-4l6 20 6-20z" fill="#d99a4e"/><path d="M-4 0l7 7M4 0l-7 7" stroke="#a86b2c"/><circle cy="-8" r="8" fill="#f6dfa0"/><circle cy="-17" r="6" fill="#ff8fab"/><circle cy="-23" r="2.5" fill="#c2185b"/>';
+
+function paint(id,inner){$('s-'+id).innerHTML=inner;}
+paint('ask',rect(0,0,320,220,'#ffd1dc',14)+rect(0,178,320,42,'#e7a9b9')+cloud(30,2)+cloud(52,11)
+  +times(9,i=>heart(20+i*36,16+(i%3)*11,.5,'#ff8fab'))+times(14,i=>`<circle class="glow" style="animation-delay:${i*.2}s" cx="${12+i*22}" cy="${186+(i%2)*8}" r="3" fill="#fff"/>`)
+  +person('b',105,200,{kneel:1,hand:[34,-52],hold:envelope,cls:'breathe'})+person('a',222,200,{flip:1,hand:[8,-70]})+hearts(166,100,5));
+paint('date',rect(0,0,320,220,'#bfe4ff',14)+`<circle class="glow" cx="278" cy="34" r="19" fill="#ffe08a"/>`+cloud(36,4)+cloud(62,13)+birds(48)
+  +rect(0,150,320,70,'#7cbf6a')+rect(0,182,320,26,'#e6cfa5')+tree(34,168)+tree(288,166)+times(12,i=>`<circle cx="${12+i*27}" cy="${214}" r="3" fill="${i%2?'#e0457b':'#ffd970'}"/>`)
+  +g('',person('b',130,197,{walk:1,hand:[24,-42]})+person('a',180,197,{walk:1,flip:1,hand:[26,-42]}),'stroll')+hearts(155,95,3));
+paint('rose',rect(0,0,320,220,'#ffe0e6',14)+rect(0,176,320,44,'#c98a9b')
+  +times(5,i=>`<path d="M${25+i*68} 0v${28+(i%2)*14}" stroke="#7d2e3a"/><circle class="glow" style="animation-delay:${i*.3}s" cx="${25+i*68}" cy="${34+(i%2)*14}" r="7" fill="#ffd970"/>`)
+  +times(18,i=>`<ellipse cx="${20+i*17}" cy="${186+(i*13)%28}" rx="4" ry="2" fill="#c2185b"/>`)
+  +person('b',128,198,{hand:[24,-52]})+person('a',214,198,{flip:1,hand:[25,-52]})
+  +`<g id="bunch" class="bunch">${g('translate(153 176)',posy)}</g>`+hearts(170,90,5));
+$('accept').addEventListener('click',()=>$('bunch').classList.add('given'));
+
+const room=rect(0,0,320,220,'#f3d9c0',14)+rect(112,24,96,66,'#bfe4ff',6)+'<path d="M160 24v66M112 57h96" stroke="#8a5630" stroke-width="4"/>'
+  +[55,265].map(x=>`<g class="sway"><path d="M${x} 0v34" stroke="#3b1224"/><path d="M${x-18} 48q2-18 18-18t18 18z" fill="#7d2e3a"/><circle class="glow" cx="${x}" cy="50" r="5" fill="#ffd970"/></g>`).join('');
+const seats=[46,252].map(x=>rect(x,100,24,92,'#7d2e3a',8)).join('');
+paint('food',room+'<text x="160" y="108" text-anchor="middle" font-size="13" fill="#7d2e3a">Oh! Calcutta</text>'+seats
+  +person('b',74,196,{sit:1,hand:[34,-48],tag:false})+person('a',246,196,{sit:1,flip:1,hand:[34,-48],tag:false})
+  +rect(92,146,136,10,'#fff6f3',3)+'<path d="M96 156h128l-8 30H104z" fill="#fff"/>'+rect(154,184,12,30,'#5a3a22')
+  +[0,1,2,3].map(i=>mini(i,97+i*32,126,30)).join('')+[4,5,6,7].map((d,i)=>mini(d,108+i*27,158,24)).join('')+steam(108,128)+steam(188,128)
+  +'<text x="74" y="212" text-anchor="middle" font-size="10" fill="#3b1224">Bharat</text><text x="246" y="212" text-anchor="middle" font-size="10" fill="#3b1224">Anantika</text>');
+const feeding=i=>paint('feed',room+seats+person('b',92,198,{sit:1,hand:[36,-62],cls:'spoon',hold:line(0,0,26,-12,'#999',4)+mini(i,18,-24,18),tag:false})
+  +person('a',212,198,{sit:1,flip:1,hand:[24,-40],tag:false})+rect(88,162,144,10,'#8a5630',3)+mini(i,138,128,44)+steam(150,130)+hearts(195,85,3)
+  +'<text x="92" y="214" text-anchor="middle" font-size="10" fill="#3b1224">Bharat</text><text x="212" y="214" text-anchor="middle" font-size="10" fill="#3b1224">Anantika</text>');
+
+paint('movie',rect(0,0,320,220,'#160b14',14)+'<path d="M160 0L70 40h180z" fill="#fff" opacity=".12"/>'+rect(62,14,196,78,'#f4f4ff',4)
+  +`<g class="flick">${rect(68,20,184,66,'#8fb6e8')}<circle cx="212" cy="40" r="11" fill="#ffe08a"/><path d="M68 86l48-40 34 30 30-22 72 32z" fill="#4a6fa5"/></g>`
+  +'<text id="marquee" x="160" y="50" text-anchor="middle" font-size="13" fill="#3b1224">Our movie</text>'
+  +[0,1].map(i=>rect(0,8*i,30,110,i?'#7d1030':'#a3153f')+rect(290,8*i,30,110,i?'#7d1030':'#a3153f')).join('')
+  +times(5,i=>rect(14+i*62,128,46,60,'#8b1e3f',14))
+  +person('b',132,200,{sit:1,hand:[24,-46],ink:'#fff'})+person('a',192,200,{sit:1,flip:1,hand:[20,-64],cls:'lick',ink:'#fff'})
+  +'<path d="M152 158h22l-3 24h-16z" fill="#fff"/><path d="M158 158v24M166 158v24" stroke="#d33" stroke-width="4"/>'
+  +times(5,i=>`<circle cx="${153+i*5}" cy="156" r="4" fill="#ffe9a8"/>`)+times(3,i=>`<g class="toss" style="animation-delay:${i*.45}s"><circle cx="${156+i*5}" cy="152" r="3" fill="#ffe9a8"/></g>`)+hearts(163,110,3));
+paint('sunset',rect(0,0,320,220,'#7a3b78',14)+rect(0,55,320,50,'#e35d6a')+rect(0,100,320,55,'#ffb35c')+`<circle class="sun" cx="232" cy="100" r="30" fill="#ffe08a"/>`
+  +rect(0,138,320,35,'#3f6f9e')+waves(144,'#ffd9a0')+birds(34)+'<path d="M0 170q90-30 190 0t130-6v56H0z" fill="#c98a4b"/><path d="M0 200q90-25 200 5t120-5v20H0z" fill="#a46b38"/>'
+  +person('b',112,197,{sit:1,hand:[36,-58]})+person('a',166,197,{sit:1,flip:1,hand:[18,-38]})+hearts(140,80,4));
+paint('icecream',rect(0,0,320,220,'#bfe4ff',14)+`<circle class="glow" cx="36" cy="34" r="17" fill="#ffe08a"/>`+cloud(34,6)+rect(0,95,320,45,'#2b8bb5')+waves(104,'#fff')+rect(0,135,320,40,'#f0d29a')+rect(0,172,320,48,'#c9bfb5')
+  +'<path d="M38 176q-6-48 8-92" stroke="#8a5630" stroke-width="8" fill="none"/><g class="sway" fill="#2f6b45"><path d="M46 84q-34-9-40 15 19-14 40-15q-17-32-38-21 24 1 38 21q10-33 36-23-24 3-36 23q30-12 40 11-20-13-40-11z"/></g>'
+  +rect(224,104,82,76,'#fff6f3')+rect(232,132,66,26,'#7d2e3a')+'<path d="M216 104l11-24h77l11 24z" fill="#e0457b"/>'+times(5,i=>`<circle cx="${226+i*20}" cy="104" r="10" fill="${i%2?'#fff':'#e0457b'}"/>`)+'<text x="265" y="96" text-anchor="middle" font-size="11" fill="#fff">ICE CREAM</text>'
+  +person('b',106,200,{hand:[20,-60],cls:'lick',hold:cone})+person('a',170,200,{flip:1,hand:[20,-60],cls:'lick',hold:cone})+hearts(138,90,3));
+paint('hints',rect(0,0,320,220,'#35295c',14)+times(28,i=>`<circle class="glow" style="animation-delay:${(i%7)*.25}s" cx="${(i*47)%316}" cy="${(i*29)%110+6}" r="1.5" fill="#fff"/>`)
+  +rect(0,180,320,40,'#2f4a3a')+tree(286,184)+rect(34,62,6,120,'#222')+'<circle class="glow" cx="37" cy="58" r="13" fill="#ffd970"/><path d="M37 66L5 186h100z" fill="#ffd970" opacity=".14"/>'
+  +rect(80,128,164,26,'#8a5630',5)+rect(76,166,172,9,'#a46b38',3)+'<path d="M90 175v18M234 175v18" stroke="#5a3a22" stroke-width="7"/>'
+  +person('b',125,196,{sit:1,hand:[32,-40],ink:'#fff'})+person('a',195,196,{sit:1,flip:1,hand:[32,-40],ink:'#fff'})+heart(160,76,1.6)+hearts(160,110,4)
+  +times(8,i=>`<circle class="rise" style="animation-delay:${i*.35}s" cx="${50+i*33}" cy="${165-(i%3)*22}" r="2" fill="#eaff8a"/>`));
+paint('stars',rect(0,0,320,220,'#141640',14)+times(40,i=>`<circle class="glow" style="animation-delay:${(i%9)*.2}s" cx="${(i*53)%314+3}" cy="${(i*31)%115+4}" r="${i%5?1:2}" fill="#fff"/>`)
+  +'<path class="shoot" d="M250 16l22-11" stroke="#fff" stroke-width="2"/><circle cx="280" cy="36" r="17" fill="#f5f1d0"/><circle cx="272" cy="31" r="15" fill="#141640"/>'
+  +rect(0,165,320,55,'#1f3a2b')+rect(0,188,320,32,'#2b2b33')+'<path d="M0 205h320" stroke="#e8d46a" stroke-width="2" stroke-dasharray="14 10"/>'
+  +rect(14,75,120,100,'#c9785a')+'<path d="M4 79l70-52 70 52z" fill="#7d2e3a"/>'+rect(104,36,14,30,'#7d2e3a')+steam(105,34)
+  +[24,100].map(x=>rect(x,92,26,26,'#ffd970')+`<path d="M${x+13} 92v26M${x} 105h26" stroke="#6b3b2a" stroke-width="2"/>`).join('')+rect(56,110,36,65,'#ffe9a8')
+  +times(6,i=>`<circle cx="${18+i*22}" cy="176" r="8" fill="#2f6b45"/><circle cx="${18+i*22}" cy="170" r="3" fill="${i%2?'#ff8fab':'#ffd970'}"/>`)
+  +person('a',74,175,{s:.8,hand:[22,-80],cls:'wave',move:'walkhome',ink:'#fff'})
+  +person('b',120,188,{s:.8,walk:1,move:'walkback',ink:'#fff'})
+  +g('translate(190 172)','<g class="drive"><path d="M2 24q4-21 23-23h36q17 2 25 21l17 4q7 2 7 15H-6q-2-15 8-17z" fill="#d33"/><path d="M25 6h17v15H16zM47 6h14q10 2 16 15H47z" fill="#bfe4ff"/>'
+    +'<g class="incar"><circle cx="56" cy="14" r="6" fill="#e8b892"/><path d="M50 11q6-8 12 0z" fill="#2a0f1c"/><path class="wave" d="M51 19l-9-11" stroke="#e8b892" stroke-width="3" stroke-linecap="round"/></g>'
+    +'<g fill="#111" stroke="#ccc" stroke-width="4"><circle cx="20" cy="40" r="10"/><circle cx="82" cy="40" r="10"/></g><circle cx="104" cy="28" r="4" fill="#ffe680"/></g>'));
 const dishes=[...document.querySelectorAll('.dishes button')];
-dishes.forEach((b,i)=>b.onclick=()=>{
-  dishes.forEach(d=>d.setAttribute('aria-pressed',d===b));
-  $('plate').innerHTML=$('bite').innerHTML=art[i];
-  $('fed').textContent=`First bite of ${b.textContent} for you, Anantika`;
-  $('feed').hidden=false;
-  $('feed').scrollIntoView({behavior:'smooth',block:'center'});
+dishes.forEach((b,i)=>{
+  b.setAttribute('aria-pressed','false');
+  b.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 100 100" aria-hidden="true">${art[i]}</svg>`);
+  b.onclick=()=>{
+    dishes.forEach(d=>d.setAttribute('aria-pressed',d===b));
+    feeding(i);
+    $('fed').textContent=`First bite of ${b.textContent} for you, Anantika`;
+    $('feed').hidden=false;
+    $('feed').scrollIntoView({behavior:'smooth',block:'center'});
+  };
 });
+document.querySelectorAll('#films button').forEach(b=>b.addEventListener('click',()=>$('marquee').textContent=b.textContent));
 
 $('more').onclick=()=>{
   document.querySelector('#hints .card[hidden]').hidden=false;
